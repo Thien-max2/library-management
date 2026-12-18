@@ -1,0 +1,64 @@
+{
+    "loans":[
+        {
+            "id": "PM001",
+            "readerId": "DG001",
+            "bookId": "S001",
+            "borrowDate": "2026-11-15",
+            "dueDate": "2026-11-25",
+            "borrowedQuantity": 1,
+            "returnDate": null,
+            "status": "borrowing"
+        },
+        {
+            "id": "PM002",
+            "readerId": "DG002",
+            "bookId": "S003",
+            "borrowDate": "2026-11-16",
+            "dueDate": "2026-11-26",
+            "borrowedQuantity": 1,
+            "returnDate": null,
+            "status": "borrowing"
+        },
+        {
+            "id": "PM003",
+            "readerId": "DG003",
+            "bookId": "S002",
+            "borrowDate": "2026-11-01",
+            "dueDate": "2026-11-10",
+            "borrowedQuantity": 0,
+            "returnDate": "2026-11-09",
+            "status": "returned"
+        },
+        {
+            "id": "PM004",
+            "readerId": "DG002",
+            "bookId": "S003",
+            "borrowDate": "2026-11-16",
+            "dueDate": "2026-11-26",
+            "borrowedQuantity": 1,
+            "returnDate": null,
+            "status": "borrowing"
+        },
+        {
+            "id": "PM005",
+            "readerId": "DG002",
+            "bookId": "S002",
+            "borrowDate": "2026-11-01",
+            "dueDate": "2026-11-10",
+            "borrowedQuantity": 0,
+            "returnDate": "2026-11-09",
+            "status": "returned"
+        },
+        {
+            "id": "PM006",
+            "readerId": "DG002",
+            "bookId": "S002",
+            "borrowDate": "2026-11-01",
+            "dueDate": "2026-11-10",
+            "borrowedQuantity": 0,
+            "returnDate": "2026-11-09",
+            "status": "returned"
+        }
+    ]
+}

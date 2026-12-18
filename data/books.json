@@ -1,0 +1,49 @@
+{
+    "books":[
+        {
+            "id": "S001",
+            "title": "Dế Mèn Phiêu Lưu Ký",
+            "author": "Tô Hoài",
+            "category": "Văn học",
+            "publishedYear": 1941,
+            "quantity": 10,
+            "available": 9
+        },
+        {
+            "id": "S002",
+            "title": "Nhà Giả Kim",
+            "author": "Paulo Coelho",
+            "category": "Tiểu thuyết",
+            "publishedYear": 1988,
+            "quantity": 5,
+            "available": 5
+        },
+        {
+            "id": "S003",
+            "title": "Đắc Nhân Tâm",
+            "author": "Dale Carnegie",
+            "category": "Kỹ năng sống",
+            "publishedYear": 1936,
+            "quantity": 7,
+            "available": 6
+        },
+        {
+            "id": "S004",
+            "title": "Tuổi Trẻ Đáng Giá Bao Nhiêu",
+            "author": "Rosie Nguyễn",
+            "category": "Kỹ năng sống",
+            "publishedYear": 2016,
+            "quantity": 8,
+            "available": 0
+        },
+        {
+            "id": "S005",
+            "title": "Lão Hạc",
+            "author": "Nam Cao",
+            "category": "Văn học",
+            "publishedYear": 1943,
+            "quantity": 6,
+            "available": 6
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "readers":[
+        {
+            "id": "DG001",
+            "name": "Nguyễn Văn An",
+            "phone": "0901234567",
+            "email": "an@gmail.com"
+        },
+        {
+            "id": "DG002",
+            "name": "Trần Thị Bình",
+            "phone": "0912345678",
+            "email": "binh@gmail.com"
+        },
+        {
+            "id": "DG003",
+            "name": "Lê Minh Hoàng",
+            "phone": "0987654321",
+            "email": "hoang@gmail.com"
+        }
+    ]
+}
