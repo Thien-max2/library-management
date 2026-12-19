@@ -446,12 +446,7 @@
                                                 <td>26/11/2026</td>
                                                 <td>Đang mượn</td>
                                                 <td>
-                                                    <button class="management-btn management-btn--edit">
-                                                        <i class="fa-regular fa-pen-to-square management-btn__icon"></i>
-                                                    </button>
-                                                    <button class="management-btn management-btn--delete">
-                                                        <i class="fa-solid fa-trash-can management-btn__icon"></i>
-                                                    </button>
+                                                    <button class="loan__return-btn">Trả sách</button>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -475,7 +470,10 @@
                             <div class="grid__col-half">
                                 <div class="save-data">
                                     <span>Nhập file</span>
-                                    <input type="file" id='import-file' class="file" accept="json,application/json" name="" id="">
+                                    <div>
+                                        <label for="" class="import-file__text">Chọn tệp tin</label>
+                                        <input type="file" id='import-file' class="file" accept=".json,application/json" name="" id="">
+                                    </div>
                                 </div>
                             </div>
                             <div class="grid__col-half">
@@ -584,14 +582,13 @@
             </div>
 
             <!-- loan -->
-            
             <div class="modal__content modal--loan">
                 <h2 class="modal__title">Quản lý mượn / trả sách</h2>
 
                 <div class="modal__close">
                     <i class="fa-solid fa-x modal__close-btn"></i>
                 </div>
-                <form action="" id="loan-form" class="modal-form">
+                <form action="" id="loan-form" class="modal-form active">
 
                     <h3>Lập phiếu mượn</h3>
 

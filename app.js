@@ -4,88 +4,88 @@ import SingleLinkedList from "./structures/LinkedList.js";
 
 
 //Màn hình đăng nhập
-// const loginForm = document.querySelector('#login-form')
-// const loginScreen = document.querySelector('#login-screen')
-// const mainScreen = document.querySelector('#main-screen')
-// const loginId = document.querySelector('#form__id')
-// const loginPassword = document.querySelector('#form__password')
-// const submit = document.querySelector('#submit')
-// const inputs = document.querySelectorAll('.form__input') 
-// const errorId = loginId.parentElement.querySelector('.form__message')
-// const errorPassword = loginPassword.parentElement.querySelector('.form__message')
-// const loginManager = {
-//     admin: {
-//         id: 'Thiên',
-//         password: 'DH52400816'
-//     },
+const loginForm = document.querySelector('#login-form')
+const loginScreen = document.querySelector('#login-screen')
+const mainScreen = document.querySelector('#main-screen')
+const loginId = document.querySelector('#form__id')
+const loginPassword = document.querySelector('#form__password')
+const submit = document.querySelector('#submit')
+const inputs = document.querySelectorAll('.form__input') 
+const errorId = loginId.parentElement.querySelector('.form__message')
+const errorPassword = loginPassword.parentElement.querySelector('.form__message')
+const loginManager = {
+    admin: {
+        id: 'Thiên',
+        password: 'DH52400816'
+    },
 
-//     login(id, password){
-//         const result = {
-//             success: false,
-//             errors: {
-//                 id: '',
-//                 password: ''
-//             }
-//         }
-//         if(id !== this.admin.id){
-//             result.errors.id = 'Mã quản trị viên không hợp lệ!'
-//         }
-//         if(password !== this.admin.password){
-//             result.errors.password = 'Mật khẩu không hợp lệ!'
-//         }
-//         result.success = !result.errors.id && !result.errors.password
-//         return result
-//     },
+    login(id, password){
+        const result = {
+            success: false,
+            errors: {
+                id: '',
+                password: ''
+            }
+        }
+        if(id !== this.admin.id){
+            result.errors.id = 'Mã quản trị viên không hợp lệ!'
+        }
+        if(password !== this.admin.password){
+            result.errors.password = 'Mật khẩu không hợp lệ!'
+        }
+        result.success = !result.errors.id && !result.errors.password
+        return result
+    },
 
-//     logout(){
-//         loginForm.reset()
-//         errorId.textContent = ''
-//         errorPassword.textContent = ''
+    logout(){
+        loginForm.reset()
+        errorId.textContent = ''
+        errorPassword.textContent = ''
 
-//         submit.disabled = true
-//         submit.classList.add('form__submit--disabled')
+        submit.disabled = true
+        submit.classList.add('form__submit--disabled')
 
-//         mainScreen.classList.remove('active')
-//         loginScreen.classList.add('active')
-//     }
+        mainScreen.classList.remove('active')
+        loginScreen.classList.add('active')
+    }
     
-// }
+}
 
-// const infos = [
-//     {
-//         input: loginId,
-//         error: errorId,
-//         value: 'id',
-//     },
-//     {
-//         input: loginPassword,
-//         error: errorPassword,
-//         value: 'password',
-//     }
-// ]
+const infos = [
+    {
+        input: loginId,
+        error: errorId,
+        value: 'id',
+    },
+    {
+        input: loginPassword,
+        error: errorPassword,
+        value: 'password',
+    }
+]
 
-// inputs.forEach(input => {
-//     input.addEventListener('input', () => {
-//         submit.disabled = [...inputs].some(input => {return input.value.trim() === ''})
-//         submit.classList.toggle('form__submit--disabled', submit.disabled)
-//     })
-// })
+inputs.forEach(input => {
+    input.addEventListener('input', () => {
+        submit.disabled = [...inputs].some(input => {return input.value.trim() === ''})
+        submit.classList.toggle('form__submit--disabled', submit.disabled)
+    })
+})
 
-// loginForm.addEventListener('submit', handleLoginSelection)
+loginForm.addEventListener('submit', handleLoginSelection)
 
-// function handleLoginSelection(e){
-//     e.preventDefault()
-//     const result = loginManager.login(loginId.value, loginPassword.value)
+function handleLoginSelection(e){
+    e.preventDefault()
+    const result = loginManager.login(loginId.value, loginPassword.value)
 
-//     infos.forEach(info => {
-//         info.error.textContent = result.errors[info.value]
-//     })
-//     if(result.success){
-//         alert('Chào mừng quay trở lại')
-//         loginScreen.classList.remove('active')
-//         mainScreen.classList.add('active')
-//     }
-// }
+    infos.forEach(info => {
+        info.error.textContent = result.errors[info.value]
+    })
+    if(result.success){
+        alert('Chào mừng quay trở lại')
+        loginScreen.classList.remove('active')
+        mainScreen.classList.add('active')
+    }
+}
 
 //Màn hình chính
 let books = []
@@ -576,10 +576,22 @@ const bookManager = {
     }
 }
 
+// Quản lý phiếu mượn/trả
 const addLoanBtn = document.querySelector('.add-loan-btn');
+const loanTable = document.querySelector('.management-data--loan tbody');
 const loanForm = document.querySelector('#loan-form');
-
-
+const returnForm = document.querySelector('#return-form')
+const loanReturnBtn = document.querySelector('.loan__return-btn')
+let currentLoanAction = 'loan';
+let currentLoanId = null;
+addLoanBtn.addEventListener('click', () => {
+    currentLoanAction = 'loan'
+    currentLoanId = null
+    returnForm.classList.remove('active')
+    loanForm.reset()
+    
+    openModal('loan')
+})
 const loanManager = {
     init(){
         const newLoanList = new SingleLinkedList()
@@ -607,7 +619,16 @@ const loanManager = {
     },
 
     handleEvent(){
-        
+        loanTable.addEventListener('click', (e) => {
+            const returnBtn = e.target.closest('.loan__return-btn')
+            
+            if(returnBtn) {
+                loanForm.classList.remove('active')
+                returnForm.reset()
+                returnForm.classList.add('active')
+                openModal('loan')
+            }
+        })
     },
 
     render(){
@@ -934,7 +955,7 @@ const loanManager = {
             return false;
         }
 
-        
+        this.handleEvent()
         this.render();
         return true;
     }

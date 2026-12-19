@@ -864,6 +864,34 @@ html{
     padding: 0;
 }
 
+#loan-form.active{
+    display: block;
+}
+
+#return-form{
+    display: none;
+}
+
+#return-form.active{
+    display: block;
+}
+
+
+.loan__return-btn{
+    cursor: pointer;
+    padding: 8px;
+    border: none;
+    font-size: 1.6rem;
+    color: var(--white-color);
+    background-color: var(--button-color);
+    font-weight: 700;
+    border-radius: 10px;
+}
+
+.loan__return-btn:hover{
+    opacity: 0.7;
+}
+
 .modal.open{
     display: block;
 }
@@ -992,25 +1020,37 @@ html{
     cursor: pointer;
     margin-top: 12px;
     font-size: 0;
+    display: inline-block;
+    font-weight: 700;
 }
 
 .file:hover{
     opacity: 0.7;
 }
 
+.save-data div{
+    position: relative;
+}
+
 #import-file::file-selector-button{
+    color: transparent;
     cursor: pointer;
     padding: 16px;
     font-size: 2rem;
     font-weight: 700;
-    color: var(--white-color);
     background-color: var(--button-color);
     border: none;
     outline: none;
 }
 
-#import-file::first-line{
+.import-file__text{
+    position: absolute;
+    left: 1px;
+    bottom: 0;
+    font-size: 2rem;
     color: var(--white-color);
+    font-weight: 700;
+    padding: 14px 12px;
 }
 
 #export-file{
