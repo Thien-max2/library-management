@@ -10,7 +10,7 @@
 <body>
     <!-- Màn hình đăng nhập -->
     <!-- Khi đăng nhập thành công, thì xóa class active -->
-    <div id="login-screen">
+    <div id="login-screen" class="active">
         <i class="fa-solid fa-book-open login-screen__icon"></i>
         <h5 class="login-screen__sub-heading">quản lý thư viện</h5>
         <h3 class="login-screen__heading">Đăng nhập hệ thống</h3>
@@ -25,12 +25,12 @@
                 <input type="password" name="password" id="form__password" class="form__input" placeholder="Nhập mật khẩu">
                 <span class="form__message"></span>
             </div>
-            <input type="submit" value="Đăng nhập" class="submit-btn" id="submit" disabled class="form__submit form__submit--disabled">
+            <input type="submit" value="Đăng nhập" id="submit" disabled class=" submit-btn form__submit form__submit--disabled">
         </form>
     </div>
 
     <!-- Màn hình chính -->
-    <div id="main-screen" class="active">
+    <div id="main-screen">
         <div class="sidebar grid__col-2">
             <div class="sidebar__heading">
                 <div class="sidebar__logo">
@@ -82,6 +82,10 @@
                         Sao lưu dữ liệu
                     </span>
                 </div>
+
+                <button type="button" class="log-out--btn">
+                    Đăng xuất
+                </button>
             </nav>
         </div>
         <div class="content grid__col-10">
@@ -113,64 +117,6 @@
                     <p class="content__text">Hệ thống quản lý thư viện</p>
                 </div>
                 <div class="grid">
-                    <div class=" dashboard-list grid__row-2-4">
-                        <!-- Book -->
-                        <div class="grid__col-2-4">
-                            <div class="dashboard-item dashboard-item--book">
-                                <div class="dashboard-info">
-                                    <span class="dashboard-info__quantity" id="total-books">0</span>
-                                    <span class="dashboard-info__name">Tổng sách</span>
-                                </div>
-                                <div class="dashboard-logo">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                        <path fill="rgb(230, 231, 232)" d="M320 205.3L320 514.6L320.5 514.4C375.1 491.7 433.7 480 492.8 480L512 480L512 160L492.8 160C450.6 160 408.7 168.4 369.7 184.6C352.9 191.6 336.3 198.5 320 205.3zM294.9 125.5L320 136L345.1 125.5C391.9 106 442.1 96 492.8 96L528 96C554.5 96 576 117.5 576 144L576 496C576 522.5 554.5 544 528 544L492.8 544C442.1 544 391.9 554 345.1 573.5L332.3 578.8C324.4 582.1 315.6 582.1 307.7 578.8L294.9 573.5C248.1 554 197.9 544 147.2 544L112 544C85.5 544 64 522.5 64 496L64 144C64 117.5 85.5 96 112 96L147.2 96C197.9 96 248.1 106 294.9 125.5z"/>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Reader -->
-                        <div class="grid__col-2-4">
-                            <div class="dashboard-item dashboard-item--reader">
-                                <div class="dashboard-info">
-                                    <span class="dashboard-info__quantity" id="total-readers">0</span>
-                                    <span class="dashboard-info__name">Đọc giả</span>
-                                </div>
-                                <div class="dashboard-logo">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                        <path fill="rgb(230, 231, 232)" d="M320 80C377.4 80 424 126.6 424 184C424 241.4 377.4 288 320 288C262.6 288 216 241.4 216 184C216 126.6 262.6 80 320 80zM96 152C135.8 152 168 184.2 168 224C168 263.8 135.8 296 96 296C56.2 296 24 263.8 24 224C24 184.2 56.2 152 96 152zM0 480C0 409.3 57.3 352 128 352C140.8 352 153.2 353.9 164.9 357.4C132 394.2 112 442.8 112 496L112 512C112 523.4 114.4 534.2 118.7 544L32 544C14.3 544 0 529.7 0 512L0 480zM521.3 544C525.6 534.2 528 523.4 528 512L528 496C528 442.8 508 394.2 475.1 357.4C486.8 353.9 499.2 352 512 352C582.7 352 640 409.3 640 480L640 512C640 529.7 625.7 544 608 544L521.3 544zM472 224C472 184.2 504.2 152 544 152C583.8 152 616 184.2 616 224C616 263.8 583.8 296 544 296C504.2 296 472 263.8 472 224zM160 496C160 407.6 231.6 336 320 336C408.4 336 480 407.6 480 496L480 512C480 529.7 465.7 544 448 544L192 544C174.3 544 160 529.7 160 512L160 496z"/>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Loan -->
-                        <div class="grid__col-2-4">
-                            <div class="dashboard-item dashboard-item--loan">
-                                <div class="dashboard-info">
-                                    <span class="dashboard-info__quantity" id="total-loans">0</span>
-                                    <span class="dashboard-info__name">Phiếu mượn</span>
-                                </div>
-                                <div class="dashboard-logo">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                        <path fill="rgb(230, 231, 232)" d="M224 64C206.3 64 192 78.3 192 96L192 128L160 128C124.7 128 96 156.7 96 192L96 240L544 240L544 192C544 156.7 515.3 128 480 128L448 128L448 96C448 78.3 433.7 64 416 64C398.3 64 384 78.3 384 96L384 128L256 128L256 96C256 78.3 241.7 64 224 64zM96 288L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 288L96 288z"/>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Overdue -->
-                        <div class="grid__col-2-4">
-                            <div class="dashboard-item dashboard-item--overdue">
-                                <div class="dashboard-info">
-                                    <span class="dashboard-info__quantity" id="total-overdue">0</span>
-                                    <span class="dashboard-info__name">Sách quá hạn</span>
-                                </div>
-                                <div class="dashboard-logo">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                        <path fill="rgb(230, 231, 232)" d="M466.6 114.2C461.2 115.9 455.3 116 450.4 113.3C444.6 110.1 438.6 107.1 432.6 104.4C422.2 99.7 418.9 86.1 428.5 79.8C443.5 69.9 461.5 64.1 480.8 64.1C533.4 64.1 576 106.7 576 159.3C576 172.5 573.3 185.1 568.4 196.6C563.9 207.1 550 206.4 543.5 197C539.7 191.5 535.7 186.2 531.5 181C528 176.6 527 170.8 527.7 165.2C527.9 163.3 528.1 161.3 528.1 159.3C528.1 133.2 506.9 112.1 480.9 112.1C476 112.1 471.2 112.9 466.7 114.3zM96.5 196.9C90 206.3 76 207 71.6 196.5C66.7 185 64 172.4 64 159.2C64 106.6 106.6 64 159.2 64C178.5 64 196.5 69.8 211.5 79.7C221.1 86 217.8 99.6 207.4 104.3C201.3 107.1 195.4 110 189.6 113.2C184.7 115.9 178.7 115.8 173.4 114.1C168.9 112.7 164.2 111.9 159.2 111.9C133.1 111.9 112 133.1 112 159.1C112 161.1 112.1 163.1 112.4 165C113.1 170.6 112.1 176.4 108.6 180.8C104.4 186 100.4 191.3 96.6 196.8zM496 352C496 254.8 417.2 176 320 176C222.8 176 144 254.8 144 352C144 449.2 222.8 528 320 528C417.2 528 496 449.2 496 352zM460.5 526.5C422.1 557.4 373.2 576 320 576C266.8 576 217.9 557.4 179.5 526.5L137 569C127.6 578.4 112.4 578.4 103.1 569C93.8 559.6 93.7 544.4 103.1 535.1L145.6 492.6C114.6 454.1 96 405.2 96 352C96 228.3 196.3 128 320 128C443.7 128 544 228.3 544 352C544 405.2 525.4 454.1 494.5 492.5L537 535C546.4 544.4 546.4 559.6 537 568.9C527.6 578.2 512.4 578.3 503.1 568.9L460.6 526.4zM344 248L344 342.1L385 383.1C394.4 392.5 394.4 407.7 385 417C375.6 426.3 360.4 426.4 351.1 417L303.1 369C298.6 364.5 296.1 358.4 296.1 352L296.1 248C296.1 234.7 306.8 224 320.1 224C333.4 224 344.1 234.7 344.1 248z"/>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                     <div class="content-table">
                         <!-- Danh sách sách được mượn nhiều nhất -->
                         <div class="table-card">
@@ -187,7 +133,6 @@
                                             <th>Tác giả</th>
                                             <th>Thể loại</th>
                                             <th>Số lượt mượn</th>
-                                            <th>Tình trạng</th>
                                        </tr>
                                    </thead>
                                    <tbody id="popular-books-body">
@@ -219,7 +164,7 @@
                             </div>
                         </div>
 
-                        <!--  -->
+                        <!-- Danh sách phiếu mượn quá hạn chưa trả -->
                         <div class="table-card">
                             <div class="table-card__header">
                                 <i class="fa-solid fa-clock table-card__header-icon"></i>
@@ -227,7 +172,7 @@
                             </div>
 
                             <div class="table-card__body">
-                                <table class="table-data">
+                                <table class="table-data table-data--overduedate">
                                     <thead>
                                         <tr>
                                             <th>STT</th>
@@ -341,12 +286,12 @@
                 <div class="grid">
                     <div class="function__list">
                         <div class="function__item">
-                            <label for="management">
+                            <label for="function__reader">
                                 <i class="fa-solid fa-magnifying-glass function__item-searchbar-icon"></i>
                             </label>
-                            <input type="text" name="management" placeholder="Tìm kiếm theo tên, mã độc giả" class="function__item-searchbar" id="management">
+                            <input type="text" name="reader" placeholder="Tìm kiếm theo mã độc giả, sđt " class="function__item-searchbar" id="function__reader">
                         </div>
-                        <button class="function__item-btn">
+                        <button class="function__item-btn function__item-btn--reader">
                             Tìm kiếm
                         </button>
                     </div>
@@ -411,12 +356,12 @@
                 <div class="grid">
                     <div class="function__list">
                         <div class="function__item">
-                            <label for="management">
+                            <label for="function__loan">
                                 <i class="fa-solid fa-magnifying-glass function__item-searchbar-icon"></i>
                             </label>
-                            <input type="text" name="management" placeholder="Tìm kiếm theo tên sách, độc giả" class="function__item-searchbar" id="management">
+                            <input type="text" name="function__loan" placeholder="Tìm kiếm theo mã phiếu mượn" class="function__item-searchbar" id="function__loan">
                         </div>
-                        <button class="function__item-btn">
+                        <button class="function__item-btn function__item-btn--loan">
                             Tìm kiếm
                         </button>
                     </div>
@@ -436,20 +381,7 @@
                                                 <th>Thao tác</th>
                                             </tr>
                                         </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td>1</td>
-                                                <td>PM001</td>
-                                                <td>Tuổi Trẻ Đáng Giá Bao Nhiêu</td>
-                                                <td>Kỹ năng sống</td>
-                                                <td>16/11/2026</td>
-                                                <td>26/11/2026</td>
-                                                <td>Đang mượn</td>
-                                                <td>
-                                                    <button class="loan__return-btn">Trả sách</button>
-                                                </td>
-                                            </tr>
-                                        </tbody>
+                                        <tbody class="table-loan-body"></tbody>
                                     </table>
                                 </div>
                         </div>
@@ -594,8 +526,7 @@
 
                     <div class="form-group mt-16">
                         <label for="loanreader" class="form-label">Tên độc giả</label>
-                        <input required type="text" id="loanreader" name="reader" placeholder="Nhập tên độc giả" class="form-input"
-                        >
+                        <input required type="text" id="loanreader" name="reader" placeholder="Nhập tên độc giả" class="form-input">
                     </div>
 
                     <div class="form-group mt-16">
@@ -619,33 +550,21 @@
 
                     <div class="form-group mt-16">
                         <label for="returnloanid" class="form-label">Mã phiếu mượn</label>
-                        <input
-                            required
-                            type="text"
-                            id="returnloanid"
-                            name="loanId"
-                            placeholder="Nhập mã phiếu mượn"
-                            class="form-input"
-                        >
+                        <input required type="text" id="returnloanid" name="loanId" placeholder="Nhập mã phiếu mượn" class="form-input">
                     </div>
 
                     <div class="form-group mt-16">
                         <label for="returnDate" class="form-label">Ngày trả</label>
-                        <input
-                            required
-                            type="date"
-                            id="returnDate"
-                            name="returnDate"
-                            class="form-input"
-                        >
+                        <input required type="date" id="returnDate" name="returnDate" class="form-input">
+                    </div>
+
+                    <div class="form-group mt-16">
+                        <label for="late-fee" class="form-label">Tiền phạt</label>
+                        <input required type="number" min="0" step="4000" id="late-fee" name="late-fee" class="form-input">
                     </div>
 
                     <div class="form__submit">
-                        <input
-                            type="submit"
-                            class="submit-btn"
-                            value="Xác nhận trả sách"
-                        >
+                        <input type="submit" class="submit-btn" value="Xác nhận trả sách">
                     </div>
                 </form>
             </div>

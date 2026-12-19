@@ -2,7 +2,6 @@ import HashTable from "./structures/HashTable.js";
 import AVLTree from "./structures/AVLTree.js";
 import SingleLinkedList from "./structures/LinkedList.js";
 
-
 //Màn hình đăng nhập
 const loginForm = document.querySelector('#login-form')
 const loginScreen = document.querySelector('#login-screen')
@@ -85,6 +84,15 @@ function handleLoginSelection(e){
         loginScreen.classList.remove('active')
         mainScreen.classList.add('active')
     }
+}
+
+//Đăng xuất
+const logout = document.querySelector('.log-out--btn')
+logout.addEventListener('click', handleLogoutSelection)
+
+function handleLogoutSelection(e){
+    e.preventDefault()
+    loginManager.logout()
 }
 
 //Màn hình chính
@@ -356,7 +364,7 @@ const bookManager = {
 
                 const booksFound = this.findByAuthorOrBook(keyword);
 
-                if(booksFound !== false){
+                if(booksFound){
                     this.render(booksFound);
                 }else{
                     this.render([]);
@@ -374,7 +382,9 @@ const bookManager = {
                 this.render(booksFound);
                 return;
             }
-            this.render();
+            if(keyword === ''){
+                this.render();
+            }
         });
     },
 
@@ -582,12 +592,14 @@ const loanTable = document.querySelector('.management-data--loan tbody');
 const loanForm = document.querySelector('#loan-form');
 const returnForm = document.querySelector('#return-form')
 const loanReturnBtn = document.querySelector('.loan__return-btn')
+const loanBody = document.querySelector('.table-loan-body')
+const searchLoanBtn = document.querySelector('.function__item-btn--loan')
+const searchLoanInput = document.getElementById('function__loan')
 let currentLoanAction = 'loan';
-let currentLoanId = null;
 addLoanBtn.addEventListener('click', () => {
     currentLoanAction = 'loan'
-    currentLoanId = null
     returnForm.classList.remove('active')
+    loanForm.classList.add('active')
     loanForm.reset()
     
     openModal('loan')
@@ -623,12 +635,123 @@ const loanManager = {
             const returnBtn = e.target.closest('.loan__return-btn')
             
             if(returnBtn) {
+                const row = returnBtn.closest('tr')
+                const loanId = row.cells[1].textContent.trim()
+                const loan = this.searchLoanId(loanId)
+                if(!loan || loan.status === 'returned') return
                 loanForm.classList.remove('active')
-                returnForm.reset()
                 returnForm.classList.add('active')
+                returnForm.reset()
+                document.getElementById('returnloanid').value = loan.id
+                const today = new Date().toLocaleDateString('sv-SE');
+                document.getElementById('returnDate').value = today;
+                const lateFee = this.lateFee(loan, today);
+                document.getElementById('late-fee').value = lateFee;
                 openModal('loan')
             }
         })
+        loanForm.addEventListener('submit', (e) => {
+            e.preventDefault()
+
+            const loanReader = document.getElementById('loanreader').value
+            const loanBook = document.getElementById('loanbook').value
+            const loanQuantity = Number(document.getElementById('loanquantity').value)
+            let isSuccess = false
+            
+            if(currentLoanAction === 'loan'){
+                isSuccess = loanManager.bookBorrowed(loanReader, loanBook, loanQuantity)
+                if(!isSuccess){
+                    alert('Tạo phiếu mượn thất bại!')
+                    return
+                }
+                alert('Tạo phiếu mượn thành công!')
+            }
+            loanManager.loanRender()
+            loanForm.reset()
+            currentLoanAction = 'add'
+            closeModal();
+        })
+
+        returnForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const loanId = document.getElementById('returnloanid').value;
+            const returnDate = document.getElementById('returnDate').value;
+
+            const isSuccess = this.bookReturned(returnDate, loanId);
+
+            if (!isSuccess) {
+                alert('Trả sách thất bại!');
+                return;
+            }
+
+            alert('Trả sách thành công!');
+
+            this.loanRender();
+            this.render();
+
+            returnForm.reset();
+            closeModal();
+        });
+
+        //Tìm kiếm theo mã phiếu
+        searchLoanBtn.addEventListener('click', (e) => {
+            e.preventDefault()
+
+            const keyword = searchLoanInput.value.trim()
+            if(keyword !== ''){
+                const loanFound = loanManager.searchLoanId(keyword)
+                if(loanFound){
+                    loanManager.loanRender([loanFound])
+                    return
+                }
+            }else if(keyword === ''){
+                loanManager.loanRender()
+            }
+            return
+        })
+    },
+
+    searchLoanId(id){
+        if(typeof id !== 'string' || id.trim() === ''){
+            console.log('Vui lòng nhập mã phiếu mượn');
+            return false
+        }
+        const isFound = this.getAllLoans().find(loan => {return loan.id === id})
+
+        if(isFound){
+            console.log('Tìm thành công')
+        }else{
+            console.log('Tìm thất bại')
+        }
+        return isFound
+    },
+
+    loanRender(loanIdList = this.getAllLoans()){
+        let i = 0
+        const html  = loanIdList.map(loan => {
+            const loanReader = readers.find(reader => {return reader.id === loan.readerId})
+            console.log(loanReader);
+            
+            const loanBook = books.find(book => {return book.id === loan.bookId})
+            
+            return `
+                <tr>
+                    <td>${++i}</td>
+                    <td>${loan.id}</td>
+                    <td>${loanReader ? loanReader.name : undefined }</td>
+                    <td>${loanBook ? loanBook.title : undefined}</td>
+                    <td>${loan.borrowDate}</td>
+                    <td>${loan.dueDate}</td>
+                    <td>${loan.status}</td>
+                    <td>
+                        <button class="loan__return-btn">Trả sách</button>
+                    </td>
+                </tr>
+            `
+        })
+        loanBody.innerHTML = html.join('')
+        
     },
 
     render(){
@@ -641,7 +764,7 @@ const loanManager = {
                 ? overdueLoans.map((loan, index) => {
                     const reader = readers.find(r => r.id === loan.readerId);
                     const book = books.find(b => b.id === loan.bookId);
-
+                    const overdueDays = this.overdueDays(loan.dueDate);
                     return `
                         <tr>
                             <td>${index + 1}</td>
@@ -650,10 +773,11 @@ const loanManager = {
                             <td>${book ? book.title : 'Không xác định'}</td>
                             <td>${loan.borrowDate}</td>
                             <td>${loan.dueDate}</td>
+                            <td>${overdueDays} ngày</td>
                         </tr>
                     `;
                 }).join('')
-                : '<tr><td colspan="6">Không có phiếu quá hạn!</td></tr>';
+                : '<tr><td colspan="7">Không có phiếu quá hạn!</td></tr>';
         }
 
         // Xếp hạng sách được mượn nhiều nhất
@@ -672,7 +796,7 @@ const loanManager = {
                         <td>${book.title}</td>
                         <td>${book.author}</td>
                         <td>${book.category}</td>
-                        <td>${item.total}</td>
+                        <td>${item.count}</td>
                     </tr>
                 `;
             }).join('') || '<tr><td colspan="5">Chưa có dữ liệu!</td></tr>';
@@ -786,6 +910,30 @@ const loanManager = {
         return true
     },
 
+    lateFee(loan, returnDateStr) {
+        const dueTime = Date.parse(loan.dueDate);
+        const returnTime = Date.parse(returnDateStr);
+
+        const overdueDays = Math.max(
+            0,
+            Math.floor((returnTime - dueTime) / 86400000)
+        );
+
+        return 4000 * loan.borrowedQuantity * overdueDays;
+    },
+
+    overdueDays(dueDate) {
+        const dueTime = Date.parse(dueDate);
+
+        const today = new Date().toLocaleDateString('sv-SE');
+        const todayTime = Date.parse(today);
+
+        return Math.max(
+            0,
+            Math.floor((todayTime - dueTime) / 86400000)
+        );
+    },
+
     bookReturned(returnDateStr, loanId){
         if(typeof returnDateStr !== 'string' || returnDateStr.trim() === ''){
             console.log('Ngày trả không hợp lệ!');
@@ -846,14 +994,9 @@ const loanManager = {
         }
         const MS_PER_DAY = 1000*60*60*24
         const overDueDays = Math.max(0, (returnTime - dueTime)/MS_PER_DAY)
-        let lateFee
         const status = 'returned'
-        if(overDueDays === 0){
-            console.log('Sách được trả đúng hạn')
-        }else{
-            lateFee = 4000 * loanFound.borrowedQuantity * overDueDays
-            console.log(`Số tiền phạt ${findReader.name} phải trả là ${lateFee} đồng`)
-        }
+        const lateFee = this.lateFee(loanFound, returnDateStr);
+        document.getElementById('late-fee').value = lateFee;
         const returnDate = returnDateStr
         const newValue = {returnDate, status}
         const updatedLoan = {...loanFound, ...newValue}
@@ -933,20 +1076,35 @@ const loanManager = {
         return mergeSort(quantityList, 'count', 'desc')
     },
 
-    loanFilter(option){
-        if(typeof option !== 'string' || option.trim() === ''){
-            console.log('Dữ liệu nhập vào không hợp lệ!');
+    searchLoanId(loanId){
+        if(typeof loanId !== 'string' || loanId.trim() === ''){
+            console.log("Chưa truyền mã phiếu mượn cần tìm");
             return null
         }
-        option = option.trim().toLowerCase()
-        let result
-        if(option === 'sách'){
-            result = this.popularBooksList()
+        loanId = loanId.trim()
+        const isFound = loanList.findIf((loan) => {return loan.id === loanId})
+        if(isFound){
+            console.log('Tìm thành công');
         }else{
-            result = this.mostLoanReader()
+            console.log('Tìm thât bại');
         }
-        return result
+        return isFound
     },
+
+    // loanFilter(option){
+    //     if(typeof option !== 'string' || option.trim() === ''){
+    //         console.log('Dữ liệu nhập vào không hợp lệ!');
+    //         return null
+    //     }
+    //     option = option.trim().toLowerCase()
+    //     let result
+    //     if(option === 'sách'){
+    //         result = this.popularBooksList()
+    //     }else{
+    //         result = this.mostLoanReader()
+    //     }
+    //     return result
+    // },
     
     start(){
         const isSuccess = this.init();
@@ -957,6 +1115,7 @@ const loanManager = {
 
         this.handleEvent()
         this.render();
+        this.loanRender()
         return true;
     }
 }
@@ -965,6 +1124,8 @@ const addReaderBtn = document.querySelector('.add-reader-btn');
 const readerTable = document.querySelector('.management-data--reader tbody');
 const modalTitleReader = document.querySelector('.modal--reader .modal__title');
 const readerForm = document.querySelector('#reader-form');
+const searchReaderInput = document.getElementById('function__reader')
+const searchReaderBtn = document.querySelector('.function__item-btn--reader')
 let currentReaderAction = 'add';
 let currentReaderId = null;
 addReaderBtn.addEventListener('click', () => {
@@ -1007,12 +1168,12 @@ const readerManager = {
         return true
     },
 
-    render() {
+    render(readerList = this.getAllReaders()) {
         let i = 0;
 
         const allReaders = this.getAllReaders();
 
-        const html = allReaders.map(reader => {
+        const html = readerList.map(reader => {
             return `
                 <tr>
                     <td>${++i}</td>
@@ -1095,7 +1256,6 @@ const readerManager = {
                 }
             }
         });
-
         // Thêm và cập nhật độc giả
         readerForm.addEventListener('submit', (e) => {
 
@@ -1152,6 +1312,29 @@ const readerManager = {
 
             closeModal();
         });
+        // Tìm kiếm độc giả
+        searchReaderBtn.addEventListener('click', (e) => {
+            e.preventDefault()
+
+            const keyword = searchReaderInput.value.trim()
+            if(keyword !== ''){
+                const readerFound = readerManager.searchReader(keyword)
+
+                if(readerFound){
+                    readerManager.render([readerFound])
+                    return
+                }
+                const readerPhone = readerManager.searchReaderPhone(keyword)
+                if(readerPhone){
+                    readerManager.render([readerPhone])
+                }else{
+                    readerManager.render([])
+                }
+                return
+            }else if(keyword === ''){
+                readerManager.render()
+            }
+        })
     },
 
     addReader(readerAdded){
@@ -1259,6 +1442,35 @@ const readerManager = {
         }
         console.log('Cập nhật đọc giả thành công');
         return true
+    },
+
+    searchReader(id){
+        if(typeof id !== 'string'){
+            console.log('Chưa truyền id của độc giả cần tìm!');
+            return false
+        }
+        const isFound = readerHash.get(id.trim())
+        if(isFound){
+            console.log('Tìm thành công')
+        }else{
+            console.log('Tìm thất bại');
+        }
+        return isFound
+    },
+
+    searchReaderPhone(tel){
+        if(typeof tel !== 'string' || tel.trim() === ''){
+            console.log('Vui lòng nhập số điện thoại hoặc mã độc giả');
+            return false
+        }
+        tel = tel.trim()
+        for(let reader of readers){
+            if(tel === reader.phone){
+                console.log('Tìm thành công công');
+                return reader;
+            }
+        }
+        return false
     },
 
     getAllReaders(){
@@ -1421,6 +1633,10 @@ const app = {
 
     importData(){
         const input = document.querySelector('#import-file')
+        if (!input) {
+            console.warn('Không tìm thấy phần tử #import-file');
+            return;
+        }
         input.addEventListener('change', handleFileSelection)
         function handleFileSelection(e){
             const file = e.target.files[0]
@@ -1458,18 +1674,18 @@ const app = {
                 loans = libraryData.loans
                 readers = libraryData.readers
 
-                const isBookReady = bookManager.start()
-                const isLoanReady = loanManager.start()
-                const isReaderReady = readerManager.start()
+                const isBookReady = bookManager.init()
+                const isLoanReady = loanManager.init()
+                const isReaderReady = readerManager.init()
 
                 if(!isBookReady || !isLoanReady || !isReaderReady){
                     books = oldBooks
                     loans = oldLoans
                     readers = oldReaders
 
-                    bookManager.start()
-                    loanManager.start()
-                    readerManager.start()
+                    bookManager.init()
+                    loanManager.init()
+                    readerManager.init()
 
                     console.log('Không thể khởi tạo dữ liệu nhập vào!');
                     return
@@ -1480,13 +1696,18 @@ const app = {
                     loans = oldLoans
                     readers = oldReaders
 
-                    bookManager.start()
-                    loanManager.start()
-                    readerManager.start()
+                    bookManager.init()
+                    loanManager.init()
+                    readerManager.init()
 
                     console.log("Không thể lưu dữ liệu nhập vào!");
                     return
                 }
+
+                bookManager.render();
+                readerManager.render();
+                loanManager.loanRender();
+                loanManager.render();
                 console.log('Import dữ liệu thành công!')
             }
             read.onerror = function(){

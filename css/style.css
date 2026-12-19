@@ -252,6 +252,24 @@ html{
     line-height: 40px;
 }
 
+/* log out */
+.log-out--btn{
+    cursor: pointer;
+    font-size: 2rem;
+    color: var(--white-color);
+    border: none;
+    background-color: var(--sidebar-color);
+    padding: 14px;
+    border-radius: 50px;
+    display: block;
+    margin: 16px auto 0;
+}
+
+.log-out--btn:hover{
+    color: var(--black-color);
+    background-color: var(--error-color);
+}
+
 /* main screen */
 .header{
     position: fixed;
@@ -431,76 +449,22 @@ html{
     font-size: 2rem;
 }
 
-.dashboard-list{
-    width: calc(100% - 24px);
-    margin: 24px auto;
-}
-
-.dashboard-item{
-    display: flex;
-    justify-content: space-around;
-    padding: 12px 6px;
-}
-
-
-.dashboard-item{
-    align-items: center;
-    border-radius: 10px;
-
-}
-
-.dashboard-info{
-    color: var(--white-color);
-}
-
-.dashboard-info__icon{
-    font-size: 2rem;
-}
-
-.dashboard-info__name{
-    display: block;
-    font-size: 1.8rem;
-}
-
-.dashboard-info__quantity{
-    font-size: 2rem;
-    font-weight: 700;
-}
-
-.dashboard-logo{
-    width: 40%;
-}
-
-.dashboard-logo svg{
-    width: 100%;
-}
-
-.dashboard-item--overdue{
-    background-image: linear-gradient(0, #ac3f3f,#3d0513);
-}
-
-.dashboard-item--loan{
-    background-image: linear-gradient(0, #deb441,#92740f);
-}
-
-.dashboard-item--book{
-    background-image: linear-gradient(0, #418fde,#0d2649);
-}
-
-.dashboard-item--reader{
-    background-image: linear-gradient(0, #41de5b,#053114);
-}
-
 /* content table */
 .content-table{
     width: 100%;
-    margin: 0 auto;
+    margin: 24px auto;
     margin-bottom: 24px;
 }
 
 .table-data--most-book tbody td:nth-child(2),
 .table-data--most-book tbody td:nth-child(3){
     width: 22%;
+}
+
+.table-loan-body td:nth-child(4){
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .table-data--most-reader tbody td:first-child{
@@ -721,6 +685,54 @@ html{
     opacity: 0.7;
 }
 
+#popular-books-body td:first-child{
+    width: 10%;
+}
+
+#popular-books-body td:nth-child(2){
+    padding: 0 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#popular-books-body td:last-child{
+    padding: 8px 8px 8px 32px;
+}
+
+.table-data--overduedate thead th{
+    width: 20%;
+}
+
+.table-data--overduedate tbody td:first-child{
+    width: 6%;
+}
+
+.table-data--overduedate tbody td:nth-child(2){
+    padding: 12px 12px 12px 24px;
+    width: 16%;
+}
+
+.table-data--overduedate tbody td:nth-child(3){
+    width: 16%;
+}
+
+.table-data--overduedate tbody td,
+.table-data--most-reader tbody td,
+.table-data--most-book tbody td{
+    font-weight: 500;
+}
+
+.table-data--overduedate tbody td:nth-child(4){
+    width: 18%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.table-data--overduedate tbody td:nth-child(5){
+    width: 14%;
+}
 
 .management-card{
     
@@ -866,6 +878,10 @@ html{
 
 #loan-form.active{
     display: block;
+}
+
+#loan-form{
+    display: none;
 }
 
 #return-form{
